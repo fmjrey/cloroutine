@@ -1,7 +1,7 @@
 (ns cloroutine.core (:require [cloroutine.impl :as i]))
 
-(defmacro
-  ^{:arglists '([breaks & body]) :doc "
+(defmacro cr
+  {:arglists '([breaks & body]) :doc "
 Builds a coroutine evaluating body (in an implicit do), suspending evaluation at
 call sites defined in the breaks map. The breaks map associates suspend vars to
 resume vars, both given as fully-qualified symbols.
@@ -29,5 +29,6 @@ bodies and custom type methods.
 Calling the non-zero arity of a coroutine will clone the coroutine and pass the
 copy to the function provided as first argument, and return the result. Other
 arguments are passed to the function as-is.
-"} cr [breaks & body]
+"}
+  [breaks & body]
   (i/compile (gensym "cr") breaks &env (cons `do body)))
