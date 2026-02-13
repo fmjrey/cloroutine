@@ -22,7 +22,8 @@ The reason for this choice is that coroutine-based programming is inherently imp
 
 ## Reference
 
-This library exposes a single namespace holding a single macro : [[cloroutine.core/cr]].
+This library exposes a single namespace holding a single macro : `cloroutine.core/cr`
+([API doc](https://cljdoc.org/d/cloroutine/cloroutine/CURRENT/api/cloroutine.core#cr)).
 
 
 ## Guides
